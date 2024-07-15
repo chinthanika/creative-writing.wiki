@@ -24,7 +24,7 @@ This stores the relationships between elements.
 | Attribute | Data Type |
 |-----------|-----------|
 | `relationship_id` (pk) | `INT AUTO_INCREMENT` |
-| `element_id_!` | `INT` |
+| `element_id_1` | `INT` |
 | `element_id_2` | `INT` |
 | `relationship_type` | `VARCHAR(50)` |
 | `created_at` | `TIMESTAMP` |
