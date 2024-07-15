@@ -3,10 +3,46 @@
 ![ER Diagram](https://drive.google.com/uc?export=view&id=1gM9WfenRPH-R6k4KzvIVzKH-nuJNfHJ5)
 
 ## Tables
-(The following is based on the entity-relationship database model. The actual implementation will use the hierarchical model as per the structure of firebase databases.)
+(The following is based on the entity-relationship database model. The actual implementation will use the hierarchical model as per the structure of firebase databases and the diagram above.)
 
-### Story Elements and Relationships
-#### Story Elements
+### folders
+
+Folders created by the user to store story elements.
+
+| Attribute | Data Type |
+|-----------|-----------|
+| `folder_id` (pk) | `INT AUTO_INCREMENT` |
+| `user_id` (fk) | `INT` |
+| `parent_folder_id` (fk) | `INT` |
+| `folder_name` | `VARCHAR(255)` |
+| `created_at` | `TIMESTAMP` |
+| `updated_at` | `TIMESTAMP` |
+
+### templates
+This table will store the templates that can be used for creating story elements.
+
+| Attribute | Data Type |
+|-----------|-----------|
+| `template_id` (pk) | `INT_AUTO_INCREMENT` |
+| `template_name` | `VARCHAR(255)` |
+| `template_type` | `VARCHAR(50)` |
+| `template_structure` | `JSON` |
+| `created_at` | `TIMESTAMP` |
+| `updated_at` | `TIMESTAMP` |
+
+### achievements
+The user's achievements and rewards.
+
+| Attribute | Data Type |
+|-----------|-----------|
+| `achievement_id` (pk) | `INT AUTO_INCREMENT` |
+| `achievement_name` | `VARCHAR(255)` |
+| `achievement_description` | `TEXT` |
+| `created_at` | `TIMESTAMP` |
+| `updated_at` | `TIMESTAMP` |
+
+### entities-relations
+#### entities
 This stores the elements of the story created by the user and may include characters, settings, events, etc. 
 
 | Attribute | Data Type |
@@ -21,7 +57,7 @@ This stores the elements of the story created by the user and may include charac
 | `created_at` | `TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` |
 
-#### Relationships
+#### relations
 This stores the relationships between elements.
 
 | Attribute | Data Type |
@@ -33,20 +69,8 @@ This stores the relationships between elements.
 | `created_at` | `TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` |
 
-#### Templates
-This table will store the templates that can be used for creating story elements.
-
-| Attribute | Data Type |
-|-----------|-----------|
-| `template_id` (pk) | `INT_AUTO_INCREMENT` |
-| `template_name` | `VARCHAR(255)` |
-| `template_type` | `VARCHAR(50)` |
-| `template_structure` | `JSON` |
-| `created_at` | `TIMESTAMP` |
-| `updated_at` | `TIMESTAMP` |
-
-### Goals and Progress Tracking
-#### Goals
+### goals-progress
+#### goals
 This table will store the goals created by the user.
 
 | Attribute | Data Type |
@@ -59,7 +83,7 @@ This table will store the goals created by the user.
 | `created_at` | `TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` |
 
-#### Progress
+#### progress
 The user's progress towards their goal.
 
 | Attribute | Data Type |
@@ -70,19 +94,8 @@ The user's progress towards their goal.
 | `created_at` | `TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` |
 
-#### Achievements
-The user's achievements and rewards.
-
-| Attribute | Data Type |
-|-----------|-----------|
-| `achievement_id` (pk) | `INT AUTO_INCREMENT` |
-| `achievement_name` | `VARCHAR(255)` |
-| `achievement_description` | `TEXT` |
-| `created_at` | `TIMESTAMP` |
-| `updated_at` | `TIMESTAMP` |
-
-### Content and Feedback Sharing
-#### Content
+### content-feedback
+#### content
 The unstructured content developed by the user. This content can be nested.
 
 | Attribute | Data Type |
@@ -98,7 +111,7 @@ The unstructured content developed by the user. This content can be nested.
 | `created_at` | `TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` |
 
-#### Feedback
+#### feedback
 
 | Attribute | Data Type |
 |-----------|-----------|
@@ -112,10 +125,10 @@ The unstructured content developed by the user. This content can be nested.
 | `feedback_date` | `DATE` |
 | `created_at` | `TIMESTAMP` |
 
-### Book Recommendations
+### books
 A dataset of collections, books and book reviews from goodreads, as per [this dataset on kaggle](https://www.kaggle.com/code/waterlock/book-recommendation-system-and-eda?select=books.db).
 
-#### Books
+#### collections
 Collections of books on goodreads. See the linked dataset for details.
 
 | Attribute | Data Type |
@@ -125,7 +138,7 @@ Collections of books on goodreads. See the linked dataset for details.
 | `total_books_in_collection` | `INT` |
 | `total_votes_for_collection` | `INT` |
 
-#### Book Details
+#### details
 Additional details of the books in the collections. See the linked dataset for details.
 
 | Attribute | Data Type |
@@ -140,7 +153,7 @@ Additional details of the books in the collections. See the linked dataset for d
 | `author` | `TEXT` |
 | `num_pages` | `TEXT` |
 
-#### Book Reviews
+#### reviews
 Reviews for books in collections. See the linked dataset for details.
 
 | Attribute | Data Type |
@@ -152,23 +165,8 @@ Reviews for books in collections. See the linked dataset for details.
 | `review_content` | `TEXT` |
 | `reviewer_followers` | `TEXT` |
 
-### Organization and Structure
-
-#### Folders
-
-Folders created by the user to store story elements.
-
-| Attribute | Data Type |
-|-----------|-----------|
-| `folder_id` (pk) | `INT AUTO_INCREMENT` |
-| `user_id` (fk) | `INT` |
-| `parent_folder_id` (fk) | `INT` |
-| `folder_name` | `VARCHAR(255)` |
-| `created_at` | `TIMESTAMP` |
-| `updated_at` | `TIMESTAMP` |
-
-### Users and User Profiles
-#### Users
+### users
+#### profiles
 The users` profile data.
 
 | Attribute | Data Type |
@@ -182,7 +180,7 @@ The users` profile data.
 | `created_at` | `TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` |
 
-#### User Achievements
+#### achievements
 Achievements that the user has reached.
 
 | Attribute | Data Type |
@@ -194,7 +192,7 @@ Achievements that the user has reached.
 | `created_at` | `TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` |
 
-#### Selected Content
+#### selected-content
 
 Structured on unstructured content selected by the user for display on their profile.
 
@@ -207,8 +205,8 @@ Structured on unstructured content selected by the user for display on their pro
 | `created_at` | `TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` |
 
-### Conversation History (Chatbot)
-#### Conversations
+### conversation-history
+#### conversations
 The conversations between the user and the chatbot.
 
 | Attribute | Data Type |
@@ -220,7 +218,7 @@ The conversations between the user and the chatbot.
 | `created_at` | `TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` |
 
-#### Messages
+#### messages
 The messages in each conversation.
 
 | Attribute | Data Type |
