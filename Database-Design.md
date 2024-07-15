@@ -3,6 +3,7 @@
 ![ER Diagram](https://drive.google.com/uc?export=view&id=1gM9WfenRPH-R6k4KzvIVzKH-nuJNfHJ5)
 
 ## Tables
+(The following is based on the entity-relationship database model. The actual implementation will use the hierarchical model as per the structure of firebase databases.)
 
 ### Story Elements and Relationships
 #### Story Elements
