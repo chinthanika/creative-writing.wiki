@@ -63,7 +63,6 @@ The user's progress towards their goal.
 |-----------|-----------|
 | `progress_id` (pk) | `INT AUTO_INCREMENT` |
 | `goal_id` (fk) | `INT` |
-| `user_id` (fk) | `INT` |
 | `progress_percentage` | `INT` |
 | `created_at` | `TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` |
