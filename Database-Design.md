@@ -1,6 +1,6 @@
 # Database Design Document
 
-![ER Diagram](https://drive.google.com/uc?export=view&id=1cATUj_o9X_g2mqYMgToD3OrOOLRoux9E)
+![ER Diagram](https://drive.google.com/uc?export=view&id=1gM9WfenRPH-R6k4KzvIVzKH-nuJNfHJ5)
 
 ## Tables
 
