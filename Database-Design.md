@@ -131,7 +131,6 @@ Additional details of the books in the collections. See the linked dataset for d
 | `cover_image_uri` | `TEXT` |
 | `book_title` | `TEXT` |
 | `book_details` | `TEXT` |
-| `book_details` | `TEXT` |
 | `format` | `TEXT` |
 | `publication_info` | `TEXT` |
 | `authorlink` | `TEXT` |
