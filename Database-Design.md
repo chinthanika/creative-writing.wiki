@@ -91,6 +91,7 @@ The user's progress towards their goal (This will be a sub-collection within goa
 | `progress_id` (pk) | `INT AUTO_INCREMENT` |
 | `goal_id` (fk) | `INT` |
 | `progress_percentage` | `INT` |
+| `progress_description` | `VARCHAR(255)` |
 | `created_at` | `TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` |
 
