@@ -84,7 +84,7 @@ This table will store the goals created by the user.
 | `updated_at` | `TIMESTAMP` |
 
 #### progress
-The user's progress towards their goal.
+The user's progress towards their goal (This will be a sub-collection within goal).
 
 | Attribute | Data Type |
 |-----------|-----------|
