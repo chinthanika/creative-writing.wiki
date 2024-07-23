@@ -11,7 +11,6 @@ Folders created by the user to store story elements.
 
 | Attribute | Data Type |
 |-----------|-----------|
-| `folder_id` (pk) | `INT AUTO_INCREMENT` |
 | `user_id` (fk) | `INT` |
 | `parent_folder_id` (fk) | `INT` |
 | `folder_name` | `VARCHAR(255)` |
@@ -23,7 +22,6 @@ This table will store the templates that can be used for creating story elements
 
 | Attribute | Data Type |
 |-----------|-----------|
-| `template_id` (pk) | `INT_AUTO_INCREMENT` |
 | `template_name` | `VARCHAR(255)` |
 | `template_type` | `VARCHAR(50)` |
 | `template_structure` | `JSON` |
@@ -35,7 +33,6 @@ The user's achievements and rewards.
 
 | Attribute | Data Type |
 |-----------|-----------|
-| `achievement_id` (pk) | `INT AUTO_INCREMENT` |
 | `achievement_name` | `VARCHAR(255)` |
 | `achievement_description` | `TEXT` |
 | `created_at` | `TIMESTAMP` |
@@ -47,7 +44,6 @@ This stores the elements of the story created by the user and may include charac
 
 | Attribute | Data Type |
 |-----------|-----------|
-| `element_id` (pk) | `INT AUTO_INCREMENT` |
 | `user_id` (fk) | `INT` |
 | `template_id` (fk) | `INT` |
 | `folder_id` (fk) | `INT` |
@@ -62,7 +58,6 @@ This stores the relationships between elements.
 
 | Attribute | Data Type |
 |-----------|-----------|
-| `relationship_id` (pk) | `INT AUTO_INCREMENT` |
 | `element_id_1` | `INT` |
 | `element_id_2` | `INT` |
 | `relationship_type` | `VARCHAR(50)` |
@@ -75,8 +70,6 @@ This table will store the goals created by the user.
 
 | Attribute | Data Type |
 |-----------|-----------|
-| `goal_id` (pk) | `INT_AUTO_INCREMENT` |
-| `user_id` (fk) | `INT` |
 | `goal_description` | `TEXT` |
 | `start_date` | `DATE` |
 | `end_date` | `DATE` |
@@ -88,10 +81,7 @@ The user's progress towards their goal (This will be a sub-collection within goa
 
 | Attribute | Data Type |
 |-----------|-----------|
-| `progress_id` (pk) | `INT AUTO_INCREMENT` |
-| `goal_id` (fk) | `INT` |
 | `progress_percentage` | `INT` |
-| `progress_description` | `VARCHAR(255)` |
 | `created_at` | `TIMESTAMP` |
 | `updated_at` | `TIMESTAMP` |
 
@@ -101,8 +91,6 @@ The unstructured content developed by the user. This content can be nested.
 
 | Attribute | Data Type |
 |-----------|-----------|
-| `content_id` (pk) | `INT AUTO_INCREMENT` |
-| `user_id` (fk) | `INT` |
 | `template_id` (fk) | `INT` |
 | `parent_content_id` (fk) | `INT` |
 | `content_title` | `VARCHAR(255)` |
@@ -113,17 +101,16 @@ The unstructured content developed by the user. This content can be nested.
 | `updated_at` | `TIMESTAMP` |
 
 #### feedback
+A subcollection within content.
 
 | Attribute | Data Type |
 |-----------|-----------|
-| `feedback_id` (pk) | `INT AUTO_INCREMENT` |
 | `content_id` (fk) | `INT` |
 | `user_id` (fk) | `INT` |
 | `feedback_body` | `TEXT` |
 | `highlight_start` | `INT |
 | `highlight_end` | `INT |
 | `highlighted_length` | `INT` |
-| `feedback_date` | `DATE` |
 | `created_at` | `TIMESTAMP` |
 
 ### books
@@ -172,7 +159,6 @@ The users` profile data.
 
 | Attribute | Data Type |
 |-----------|-----------|
-| `user_id` (pk) | `INT AUTO_INCREMENT` |
 | `username` | `VARCHAR(255)` |
 | `email` | `VARCHAR(255)` |
 | `bio` | `TEXT` |
